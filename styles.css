@@ -73,3 +73,48 @@
 .hubspot-alternative a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:600px){.enquiry-form.hubspot-enquiry{padding:26px 18px}.hubspot-enquiry>.eyebrow{margin-bottom:16px}}
 
+
+/* Final merged page flow. Existing blue-and-white brand tokens and fonts are retained. */
+.welcome{display:grid;grid-template-columns:1.1fr 1fr;gap:8%;align-items:center}
+.welcome-copy h2{margin:20px 0 26px;font-size:clamp(43px,4.1vw,61px);line-height:1.12}
+.welcome-copy>p:not(.eyebrow){font-size:13px;line-height:2;margin-top:18px;max-width:560px}
+.welcome-watch{margin-top:28px}.welcome-watch[hidden]{display:none}
+.welcome-film{margin:0;min-width:0}
+.film-screen{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--deep);isolation:isolate}
+.film-screen>img{width:100%;height:100%;object-fit:cover;filter:brightness(.72)}
+.film-poster-caption{position:absolute;bottom:28px;left:30px;right:24px}
+.film-poster-caption>p{font:38px/1.1 var(--serif);color:var(--white);margin-top:14px}
+.film-poster-caption em{color:var(--sky)}
+.welcome-film figcaption{font-size:9px;line-height:1.8;color:var(--text);margin-top:13px}
+.film-screen iframe,.film-screen video{width:100%;height:100%;border:0;display:block;background:var(--deep)}
+.philosophy-label .eyebrow{white-space:normal}
+.point-of-view-content>p:not(.eyebrow){max-width:650px;color:#e2edf5;font-size:13px;line-height:1.95;margin-top:18px}
+.point-of-view-content>.landscape-thought{font-family:var(--serif);font-size:26px;line-height:1.35;max-width:650px}
+.point-of-view{padding-block:90px;min-height:650px}
+.audiences-intro{font:28px/1.3 var(--serif);color:var(--navy);max-width:850px;margin:0 0 28px}
+.project-audiences{display:grid;grid-template-columns:1fr 1fr;gap:50px;padding:26px 0 35px;border-top:1px solid var(--line);margin-bottom:35px}
+.project-audiences h3{font-size:26px;margin-bottom:12px}.project-audiences p{font-size:12px;line-height:1.95;max-width:500px}
+.project-card{display:flex;flex-direction:column}.project-body{display:flex;flex:1;flex-direction:column}
+.project-body>.project-cta{margin-top:auto}.project-body>.planned-registration{margin-top:auto;border-top:1px solid var(--line);padding-top:20px}
+.community{display:grid;grid-template-columns:.7fr 2fr;gap:60px;align-items:start}
+.community-heading>.eyebrow{margin-top:10px}.community-emblem{width:90px;height:90px;fill:none;stroke:var(--blue);stroke-width:.6;stroke-linejoin:round;stroke-linecap:round;margin-top:35px;opacity:.6}
+.community-copy h2{font-size:clamp(44px,4.4vw,65px);line-height:1.12;margin-bottom:29px}
+.community-copy>p{font-size:13px;line-height:2;max-width:750px;margin-top:18px}.community-copy>.community-lead{font:28px/1.35 var(--serif);color:var(--navy)}
+.hospitality{background:var(--pale)}.hospitality-grid{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:start}.hospitality h2{margin-top:24px;line-height:1.12}
+.hospitality-copy>p{font-size:13px;line-height:2;margin-bottom:19px}.hospitality-copy>.rental-disclosure{font-size:11px;line-height:1.9;padding:18px 20px;border-left:2px solid var(--blue);background:white;margin:25px 0 0}
+.transparency{background:var(--navy);color:white}.transparency-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:10%;align-items:start}
+.transparency h2{margin:24px 0 32px;line-height:1.12}.transparency h2 em{color:var(--sky)}.transparency-copy>p{color:#dce8f2;font-size:13px;line-height:2;margin-bottom:20px}
+.transparency-copy>.plans-principle{font:27px/1.35 var(--serif);color:white;padding-top:20px;border-top:1px solid #ffffff40}
+.who-we-are-image{height:700px}.who-we-are-content>.who-we-are-intro+.who-we-are-intro{margin-top:17px}
+.who-we-are-promoter h3{margin-top:0}
+.team-group-heading{font:29px/1.2 var(--serif);margin-bottom:26px;color:var(--navy);padding-bottom:16px;border-bottom:1px solid #cbdbe7}
+.executives-heading{margin-top:45px}.leadership-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.leadership-card .team-monogram{height:145px}.leadership-card .team-monogram>span{width:76px;height:76px;font-size:35px}
+.leadership-card .team-details{padding:28px}.leadership-card h4{font:32px/1.15 var(--serif);letter-spacing:-.4px;margin:0 0 13px;color:var(--navy)}
+.leadership-card .team-role{min-height:0;font-size:10px;line-height:1.7;margin-bottom:17px}
+.leadership-card .team-details>p:not(.eyebrow):not(.team-role){min-height:0;font-size:12px;line-height:1.95;margin-top:15px}
+.contact-copy>p.contact-closing{max-width:420px;font-size:12px}.contact-copy>.contact-label{margin:25px 0 8px!important;font-size:10px!important;letter-spacing:1px;text-transform:uppercase}.contact-phone{margin-top:0}
+.footer-rera{font-size:10px;color:var(--navy);margin-top:23px;line-height:1.8}.footer-disclaimer{font-size:10px;line-height:1.9;margin-top:12px;max-width:1150px}
+@media(max-width:1150px){.welcome,.hospitality-grid{gap:6%}.welcome-copy h2{font-size:49px}.community{grid-template-columns:.6fr 2fr;gap:40px}.leadership-card .team-details{padding:23px}.leadership-card h4{font-size:29px}}
+@media(max-width:900px){.welcome{grid-template-columns:1fr;gap:35px}.welcome-copy h2{font-size:49px}.welcome-copy>p:not(.eyebrow){max-width:730px}.film-screen{aspect-ratio:16/9}.point-of-view{min-height:600px;padding-block:70px}.project-audiences{gap:30px}.community{grid-template-columns:1fr;gap:24px}.community-emblem{display:none}.community-copy h2{font-size:49px}.community-copy>.community-lead{font-size:27px}.hospitality-grid,.transparency-grid{grid-template-columns:1fr;gap:32px}.hospitality h2,.transparency h2{font-size:53px}.transparency-grid .button{margin-top:0}.who-we-are-image{height:430px}.leadership-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.leadership-card h4{font-size:29px}}
+@media(max-width:600px){.welcome-copy h2{font-size:44px}.welcome-copy>p:not(.eyebrow){font-size:12px}.film-screen{aspect-ratio:1.3}.film-poster-caption{left:23px;bottom:23px}.film-poster-caption>p{font-size:33px}.welcome-film figcaption{font-size:8px}.point-of-view{min-height:620px;padding-block:60px}.point-of-view-content>p:not(.eyebrow){font-size:12px;line-height:1.95}.point-of-view-content>.landscape-thought{font-size:25px;line-height:1.35}.audiences-intro{font-size:26px}.project-audiences{grid-template-columns:1fr;gap:25px;margin-bottom:25px;padding-bottom:27px}.project-audiences h3{font-size:26px}.project-audiences p{font-size:12px}.community-copy h2{font-size:43px}.community-copy>p{font-size:12px}.community-copy>.community-lead{font-size:26px}.hospitality h2,.transparency h2{font-size:46px}.hospitality-copy>p,.transparency-copy>p{font-size:12px}.transparency-copy>.plans-principle{font-size:26px}.who-we-are-image{height:340px}.leadership-grid{grid-template-columns:1fr;gap:22px}.leadership-card .team-details{padding:25px}.leadership-card h4{font-size:31px}.leadership-card .team-details>p:not(.eyebrow):not(.team-role){font-size:12px}.team-group-heading{font-size:27px}.executives-heading{margin-top:34px}.footer-rera,.footer-disclaimer{font-size:9px}}

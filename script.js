@@ -105,5 +105,41 @@
     }, { rootMargin: '-15% 0px -65% 0px', threshold: 0 });
     document.querySelectorAll('main section[id]').forEach((section) => observer.observe(section));
   }
+
+  // A video URL can be added to #welcome-film after the final film is supplied.
+  const filmHost = document.querySelector('#welcome-film');
+  const filmSource = filmHost?.dataset.videoUrl?.trim();
+  if (filmSource) {
+    try {
+      const url = new URL(filmSource, document.baseURI);
+      if (url.protocol !== 'https:') throw new Error('Use an HTTPS video URL.');
+      let media = null;
+      const videoId = url.hostname === 'youtu.be' ? url.pathname.slice(1) : url.searchParams.get('v') || url.pathname.split('/embed/')[1];
+      if (['youtube.com','www.youtube.com','youtu.be','www.youtube-nocookie.com'].includes(url.hostname) && /^[a-zA-Z0-9_-]{11}$/.test(videoId || '')) {
+        media = document.createElement('iframe');
+        media.src = 'https://www.youtube-nocookie.com/embed/' + videoId;
+      } else if (['vimeo.com','www.vimeo.com','player.vimeo.com'].includes(url.hostname) && /\d+$/.test(url.pathname)) {
+        media = document.createElement('iframe');
+        media.src = 'https://player.vimeo.com/video/' + url.pathname.match(/\d+$/)[0];
+      } else if (/\.(mp4|webm|ogg)$/i.test(url.pathname)) {
+        media = document.createElement('video');
+        media.src = url.href;
+        media.controls = true;
+        media.preload = 'metadata';
+        media.poster = 'assets/who-we-are-mountains.webp';
+      }
+      if (media) {
+        if (media.tagName === 'IFRAME') {
+          media.title = 'Tara Devi’s Group welcome film';
+          media.loading = 'lazy';
+          media.allow = 'fullscreen; picture-in-picture; encrypted-media';
+          media.allowFullscreen = true;
+          media.referrerPolicy = 'strict-origin-when-cross-origin';
+        }
+        filmHost.replaceChildren(media);
+        document.querySelectorAll('[data-watch-film]').forEach(link => { link.hidden = false; });
+      }
+    } catch (error) { console.warn('Welcome film could not be configured.', error); }
+  }
 })();
 
